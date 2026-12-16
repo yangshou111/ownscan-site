@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OwnScan — 100% Offline PDF Scanner for iPhone &amp; Mac. Zero Watermarks.</title>
+  <meta name="description" content="Scan crisp PDFs with zero brand watermarks, zero ads, and zero cloud lock-in. On-device OCR, exact 1:1 ID cards (A4 & US Letter), signatures, permanent redaction, target-MB compression & encrypted Mac LAN sync.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OwnScan — Offline PDF Scanner. Zero Watermarks.">
+  <meta property="og:description" content="100% on-device document scanner & PDF studio for iPhone and Mac. Free v1.0, zero tracking, zero ads.">
+  <meta property="og:image" content="https://yangshou111.github.io/ownscan-site/assets/og-social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OwnScan — Offline PDF Scanner. Zero Watermarks.">
+  <meta name="twitter:description" content="100% on-device OCR, 1:1 ID cards (A4/Letter), sign, redact, target-MB compress & optional encrypted Mac sync.">
+  <meta name="twitter:image" content="https://yangshou111.github.io/ownscan-site/assets/og-social-card.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.08);
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --hero-top: #0b1426;
+      --hero-bot: #162b4d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0e14;
+        --surface: #131823;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: rgba(255, 255, 255, 0.09);
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(145deg, #ffe599, #f59e0b);
+      display: grid; place-items: center; color: #0f172a; font-weight: 800; font-size: 14px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .lang-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 75% 30%, rgba(59, 130, 246, 0.28), transparent 55%),
+                  linear-gradient(180deg, var(--hero-top) 0%, var(--hero-bot) 100%);
+      color: #ffffff;
+      padding: 76px 0 84px;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fde68a; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 18px; font-size: clamp(36px, 5vw, 56px); line-height: 1.08;
+      letter-spacing: -0.03em; font-weight: 800;
+    }
+    .hero p {
+      margin: 0 0 28px; font-size: 18px; color: rgba(255, 255, 255, 0.80); max-width: 520px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 22px; border-radius: 999px; font-size: 15px; font-weight: 600;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: #ffffff; color: #0f172a; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); }
+    .trust-strip { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; color: rgba(255, 255, 255, 0.72); }
+    .hero-visual img {
+      width: 100%; border-radius: 20px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: block;
+    }
+
+    /* Sections */
+    section { padding: 76px 0; }
+    .section-head { text-align: center; max-width: 660px; margin: 0 auto 44px; }
+    .section-head h2 { margin: 0 0 10px; font-size: clamp(26px, 3.6vw, 38px); letter-spacing: -0.025em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 16.5px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 26px;
+    }
+    .card-icon {
+      width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft);
+      color: var(--accent); display: grid; place-items: center; font-size: 20px; margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17.5px; letter-spacing: -0.01em; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    /* Gallery */
+    .gallery {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .gallery img {
+      width: 100%; border-radius: 18px; border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08); display: block;
+    }
+    .mac-showcase {
+      margin-top: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+    }
+    .mac-showcase img {
+      width: 100%; border-radius: 16px; border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.10); display: block;
+    }
+
+    /* Comparison */
+    .compare {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+    }
+    .compare table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .compare th, .compare td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--border); }
+    .compare th { font-weight: 700; background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+    .compare tr:last-child td { border-bottom: none; }
+    .yes { color: #16a34a; font-weight: 700; }
+    .no { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 0 48px; color: var(--muted); font-size: 14px;
+    }
+    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .foot-links { display: flex; gap: 20px; }
+    .foot-links a:hover { color: var(--text); }
+
+    [data-lang="zh"] { display: none; }
+    body.zh [data-lang="en"] { display: none; }
+    body.zh [data-lang="zh"] { display: revert; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3, .gallery, .mac-showcase { grid-template-columns: 1fr; }
+      .nav-links .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">O</span>
+        <span data-lang="en">OwnScan</span>
+        <span data-lang="zh">俺自用的扫描 · OwnScan</span>
+      </a>
+      <div class="nav-links">
+        <a class="hide-sm" href="#features"><span data-lang="en">Features</span><span data-lang="zh">核心功能</span></a>
+        <a class="hide-sm" href="#gallery"><span data-lang="en">Screenshots</span><span data-lang="zh">实机界面</span></a>
+        <a href="privacy-policy.html"><span data-lang="en">Privacy</span><span data-lang="zh">隐私政策</span></a>
+        <a href="support.html"><span data-lang="en">Support</span><span data-lang="zh">使用支持</span></a>
+        <button class="lang-btn" id="langToggle" type="button">中文 / EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">100% On-Device · Zero Watermarks · Free v1.0</div>
+          <h1>
+            <span data-lang="en">The Offline PDF Scanner That Respects Your Files.</span>
+            <span data-lang="zh">纯粹离线的 PDF 扫描仪，永久零水印、零广告。</span>
+          </h1>
+          <p>
+            <span data-lang="en">Scan paper, remove shadows while keeping red stamps vivid, run offline OCR, lay out exact 1:1 ID cards, sign, redact, and compress to exact MB limits—all natively on iPhone and Mac with zero cloud lock-in.</span>
+            <span data-lang="zh">原生端侧扫描增强、白纸去阴影保红章、离线全文 OCR、证件 1:1 拼 A4/Letter、手写签章涂黑、定额 MB 压缩与局域网直连 Mac，完全离线不上传云端。</span>
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#download-ios">
+              <span data-lang="en">Download for iPhone (App Store)</span>
+              <span data-lang="zh">下载 iPhone 版 (App Store)</span>
+            </a>
+            <a class="btn btn-secondary" href="#download-mac">
+              <span data-lang="en">Download for Mac</span>
+              <span data-lang="zh">下载 Mac 版</span>
+            </a>
+          </div>
+          <div class="trust-strip">
+            <span>✓ <span data-lang="en">No Account Required</span><span data-lang="zh">无需注册登录</span></span>
+            <span>✓ <span data-lang="en">Zero Brand Watermarks</span><span data-lang="zh">永久零品牌水印</span></span>
+            <span>✓ <span data-lang="en">Zero Ads or Trackers</span><span data-lang="zh">零广告零追踪</span></span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/producthunt-hero.png" alt="OwnScan for iPhone and Mac preview">
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>
+            <span data-lang="en">Everything Other Scanners Paywall—Built Natively Offline</span>
+            <span data-lang="zh">把常见扫描软件的付费套路，全部做成干净的原生离线工具</span>
+          </h2>
+          <p>
+            <span data-lang="en">Powered strictly by Apple Vision, VisionKit, CoreImage, and PDFKit. Fast, private, and yours forever.</span>
+            <span data-lang="zh">100% 基于 Apple 原生框架离线运算，拒绝云端绑架与弹窗续费。</span>
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">✦</div>
+            <h3><span data-lang="en">Clean White, Keep Red Seals</span><span data-lang="zh">白纸去阴影 · 真实保红章</span></h3>
+            <p><span data-lang="en">Eliminate uneven desk shadows and creases with local background division while keeping crimson stamps and blue signatures sharp.</span><span data-lang="zh">智能均衡桌面暗角与纸张折痕，还原白底黑字的同时精准保留红色印章与蓝墨签字。</span></p>
+          </div>
+          <div class="card">
+            <div class="card-icon">▭</div>
+            <h3><span data-lang="en">Exact 1:1 ID Cards (A4 &amp; Letter)</span><span data-lang="zh">证件 1:1 精准排版（A4 / Letter）</span></h3>
+            <p><span data-lang="en">Auto-detects front &amp; back cards and prints at exact ISO/IEC 7810 ID-1 physical size (85.6 × 54.0 mm) with optional diagonal protection watermarks.</span><span data-lang="zh">自动识边拉平正反面，按国际 ISO ID-1 标准物理尺寸 1:1 排入 A4 或 US Letter，支持自定义防盗用途水印。</span></p>
+          </div>
+          <div class="card">
+            <div class="card-icon">Aa</div>
+            <h3><span data-lang="en">Offline OCR &amp; Searchable PDF</span><span data-lang="zh">端侧离线 OCR 与双层可搜索 PDF</span></h3>
+            <p><span data-lang="en">Extract full-page English &amp; Chinese text offline, copy in one tap, export TXT, or embed an invisible selectable text layer into your PDF.</span><span data-lang="zh">离线精准识别中英文全文，一键复制、导出 TXT，或生成带隐藏文字层的双层可搜索 PDF。</span></p>
+          </div>
+          <div class="card">
+            <div class="card-icon">MB</div>
+            <h3><span data-lang="en">Target-MB Compression</span><span data-lang="zh">定额上限压缩（≤ 2 / 5 / 10 MB）</span></h3>
+            <p><span data-lang="en">Hit strict 2 MB, 5 MB, or 10 MB portal limits via binary-search clarity optimization—with automatic anti-bloat protection.</span><span data-lang="zh">针对政务、报销与投标系统的体积限制，二分搜索保留上限内最高清晰度，并防止越压越大。</span></p>
+          </div>
+          <div class="card">
+            <div class="card-icon">■</div>
+            <h3><span data-lang="en">Sign, Stamp &amp; Permanent Redact</span><span data-lang="zh">手写签章与敏感信息永久涂黑</span></h3>
+            <p><span data-lang="en">Sign with your finger or Mac trackpad, save transparent stamps, and permanently burn irreversible black bars over phone/ID numbers on exported copies.</span><span data-lang="zh">支持手指与 Mac 触控板直接签名、透明印章复用，以及自动识别手机号/身份证号永久像素销毁涂黑。</span></p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⇄</div>
+            <h3><span data-lang="en">Optional Encrypted Mac LAN Sync</span><span data-lang="zh">可选 iPhone ↔ Mac 局域网加密直连</span></h3>
+            <p><span data-lang="en">Pair over your own Wi-Fi using ChaCha20-Poly1305 encryption. Real local Finder folders stay cleanly organized—zero cloud servers involved.</span><span data-lang="zh">同一 Wi-Fi 下端到端加密自动归档到 Mac 真实本地文件夹，改名与删除实时同步，完全不经过云端。</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-head">
+          <h2>
+            <span data-lang="en">Native SwiftUI on iPhone &amp; Mac</span>
+            <span data-lang="zh">原生 SwiftUI 打造 · 手机与电脑同样顺手</span>
+          </h2>
+          <p>
+            <span data-lang="en">Instant Light/Dark appearance and English / Simplified Chinese language switching right in Settings.</span>
+            <span data-lang="zh">设置内瞬时切换中英文、深浅外观与默认纸张，零卡顿、零广告干扰。</span>
+          </p>
+        </div>
+
+        <div class="gallery">
+          <img src="assets/ios/01-Zero-Watermark-Scanner.png" alt="OwnScan iPhone Home">
+          <img src="assets/ios/03-ID-Card-1to1-Layout.png" alt="OwnScan 1:1 ID Card Layout">
+          <img src="assets/ios/05-Target-MB-Compress.png" alt="OwnScan External Copy & Target-MB Compression">
+        </div>
+
+        <div class="mac-showcase">
+          <img src="assets/mac/01-Mac-Editorial-Home.png" alt="OwnScan for Mac Home">
+          <img src="assets/mac/02-Mac-Document-Studio.png" alt="OwnScan for Mac Document Studio">
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-head">
+          <h2>
+            <span data-lang="en">Why People Switch to OwnScan</span>
+            <span data-lang="zh">为什么换用 OwnScan（俺自用的扫描）</span>
+          </h2>
+        </div>
+        <div class="compare">
+          <table>
+            <thead>
+              <tr>
+                <th><span data-lang="en">Feature</span><span data-lang="zh">对比项</span></th>
+                <th>OwnScan</th>
+                <th><span data-lang="en">Typical Subscription Scanners</span><span data-lang="zh">传统订阅制扫描软件</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span data-lang="en">Brand Watermark on Exported PDF</span><span data-lang="zh">导出 PDF 品牌水印</span></td>
+                <td class="yes"><span data-lang="en">Never (0%)</span><span data-lang="zh">永久无水印</span></td>
+                <td class="no"><span data-lang="en">Paywalled behind subscription</span><span data-lang="zh">强打水印，去水印需开会员</span></td>
+              </tr>
+              <tr>
+                <td><span data-lang="en">Account / Cloud Upload Required</span><span data-lang="zh">强制账号与云端上传</span></td>
+                <td class="yes"><span data-lang="en">None — 100% On-Device</span><span data-lang="zh">无账号、100% 本地离线</span></td>
+                <td class="no"><span data-lang="en">Mandatory sign-in &amp; cloud sync</span><span data-lang="zh">强制登录、文件锁在私有云</span></td>
+              </tr>
+              <tr>
+                <td><span data-lang="en">Ads &amp; Pop-Up Upsells</span><span data-lang="zh">开屏广告与弹窗续费</span></td>
+                <td class="yes"><span data-lang="en">Zero</span><span data-lang="zh">零广告、零弹窗</span></td>
+                <td class="no"><span data-lang="en">Frequent banners &amp; trial traps</span><span data-lang="zh">频繁弹广告与自动续费陷阱</span></td>
+              </tr>
+              <tr>
+                <td><span data-lang="en">File Ownership</span><span data-lang="zh">文件归属权</span></td>
+                <td class="yes"><span data-lang="en">Standard PDFs &amp; real Mac folders</span><span data-lang="zh">标准 PDF + 真实本地目录</span></td>
+                <td class="no"><span data-lang="en">Proprietary app vault</span><span data-lang="zh">封闭存储，导出受限</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div>© 2026 OwnScan (俺自用的扫描). <span data-lang="en">100% Offline. Built for iPhone &amp; Mac.</span><span data-lang="zh">100% 端侧离线 · 专为 iPhone 与 Mac 打造。</span></div>
+      <div class="foot-links">
+        <a href="privacy-policy.html"><span data-lang="en">Privacy Policy</span><span data-lang="zh">隐私政策</span></a>
+        <a href="support.html"><span data-lang="en">Support &amp; FAQ</span><span data-lang="zh">支持与问答</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('langToggle');
+    if ((navigator.language || '').toLowerCase().startsWith('zh')) {
+      document.body.classList.add('zh');
+    }
+    btn.addEventListener('click', () => document.body.classList.toggle('zh'));
+  </script>
+</body>
+</html>

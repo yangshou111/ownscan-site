@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — OwnScan (俺自用的扫描)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8f9fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --border: rgba(17, 24, 39, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --card: #171a21;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: rgba(255, 255, 255, 0.10);
+      }
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 36px 20px 64px;
+    }
+    .wrap {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+    h2 { margin: 28px 0 10px; font-size: 18px; }
+    p, li { color: var(--text); font-size: 15px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #16a34a;
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="badge">100% On-Device · Zero Data Collection</div>
+      <h1>OwnScan Privacy Policy</h1>
+      <p class="muted">Effective Date: December 2026 · Applies to OwnScan for iOS and macOS</p>
+
+      <h2>1. Zero Cloud, Zero Accounts, Zero Tracking</h2>
+      <p>OwnScan is designed from the ground up to operate completely offline on your Apple devices. We do not operate cloud servers, we do not require accounts or sign-ins, and we do not collect, transmit, sell, or share any personal data, documents, or usage analytics.</p>
+
+      <h2>2. All Processing Happens On Your Device</h2>
+      <ul>
+        <li><strong>Document Scanning &amp; Filters:</strong> Camera capture, edge detection, perspective correction, shadow removal, and contrast enhancement run locally via Apple VisionKit and CoreImage.</li>
+        <li><strong>Offline OCR:</strong> Text recognition and searchable PDF generation run 100% on-device using Apple's Vision framework.</li>
+        <li><strong>ID Card 1:1 Layout, Signatures &amp; Redaction:</strong> All PDF rendering, custom watermarks, handwritten signatures, and irreversible redaction bars are processed strictly on your device.</li>
+        <li><strong>No Ads or Third-Party SDKs:</strong> OwnScan includes zero advertising frameworks and zero third-party analytics or crash trackers.</li>
+      </ul>
+
+      <h2>3. Device Permissions</h2>
+      <ul>
+        <li><strong>Camera:</strong> Requested only when you scan a document or ID card.</li>
+        <li><strong>Photos:</strong> Requested only when you choose to import photos or save an exported image. OwnScan never deletes or modifies originals in your system Photos library.</li>
+        <li><strong>Local Network (Optional):</strong> Used strictly if you choose to pair OwnScan on iPhone with OwnScan on your Mac over your own local Wi-Fi network. Transfers use direct peer-to-peer ChaCha20-Poly1305 encryption and never leave your local network.</li>
+      </ul>
+
+      <h2>4. Your Data Control</h2>
+      <p>Every PDF and folder belongs solely to you in standard open formats with zero brand watermarks. You can export all documents as a standard ZIP archive or clear all local data at any time from Settings.</p>
+
+      <h2>5. Contact</h2>
+      <p>If you have privacy questions, email us at <a href="mailto:yangshouzhi111@gmail.com">yangshouzhi111@gmail.com</a> or visit <a href="support.html">OwnScan Support</a>.</p>
+    </div>
+
+    <div class="card">
+      <h1>隐私政策（简体中文 · 俺自用的扫描）</h1>
+      <p class="muted">生效日期：2026年12月 · 适用于 iOS 与 macOS 版本</p>
+      <ul>
+        <li><strong>100% 端侧离线处理：</strong>文档扫描、白纸去阴影、离线全文 OCR、证件 1:1 排版、手写签章与敏感信息永久涂黑均在您的本机离线完成，不上传任何云端服务器。</li>
+        <li><strong>零账号与零数据收集：</strong>无需注册登录，不收集任何个人身份信息、扫描文件内容或使用行为数据；零广告、零第三方追踪 SDK。</li>
+        <li><strong>最小权限原则：</strong>仅在您主动触发拍照、相册导入或局域网配对 Mac 时申请对应系统权限；绝不删除或修改系统相册原图。</li>
+        <li><strong>可选局域网加密同步：</strong>若您主动将 iPhone 与同一 Wi-Fi 下的 Mac 配对，数据仅在局域网点对点端到端加密传输（ChaCha20-Poly1305），不经过任何外部服务器。</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
